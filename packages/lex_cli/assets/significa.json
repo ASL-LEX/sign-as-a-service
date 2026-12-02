@@ -1,0 +1,13 @@
+{
+  "name": "SIGNifica",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "english": {
+        "type": "string"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  }
+}

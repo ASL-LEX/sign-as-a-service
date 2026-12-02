@@ -1,0 +1,11 @@
+services:
+  lexicon-mongodb:
+    image: mongo:8.2.3
+    container_name: lexicon-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - lexicon-mongodb-data:/data/db
+
+volumes:
+  lexicon-mongodb-data:
