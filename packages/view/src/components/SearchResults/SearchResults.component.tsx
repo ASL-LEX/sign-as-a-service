@@ -46,7 +46,7 @@ const SearchRow: FC<SearchRowProps> = ({ lexiconEntry, currentValue, setValue })
   return (
     <Grid container alignItems="center" spacing={2} sx={style} onClick={() => setValue(lexiconEntry)}>
       <Grid item>
-        <video src={lexiconEntry.video} autoPlay width={200} />
+        <video src={lexiconEntry.video} autoPlay controls width={200} />
       </Grid>
       <Grid item>
         <Typography variant="h4">{lexiconEntry.primary}</Typography>
