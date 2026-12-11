@@ -69,12 +69,39 @@ export type LexiconEntry = {
   video: Scalars['String']['output'];
 };
 
+export type LexiconUpdate = {
+  _id: Scalars['String']['input'];
+  /** The name of the Lexicon */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Format each entry in the Lexicon is expected to follow */
+  schema?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type LexiconUpdateEntry = {
+  /** Keywords that are similar to search accross */
+  associates?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Fields stored on the entry */
+  fields?: InputMaybe<Scalars['JSON']['input']>;
+  findByKey: Scalars['String']['input'];
+  /** Unique user assigned identifier for the entry within the lexicon */
+  key?: InputMaybe<Scalars['String']['input']>;
+  lexicon: Scalars['String']['input'];
+  /** Primary way to search for entries in the lexicon */
+  primary?: InputMaybe<Scalars['String']['input']>;
+  /** Link to the video that represents the entry */
+  video?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   lexiconAddEntry: LexiconEntry;
   /** Remove all entries from a given lexicon */
   lexiconClearEntries: Scalars['Boolean']['output'];
   lexiconCreate: Lexicon;
+  /** Delete a lexicon entry by key */
+  lexiconDeleteEntry: Scalars['Boolean']['output'];
+  lexiconUpdate: Lexicon;
+  lexiconUpdateEntry: LexiconEntry;
 };
 
 
@@ -92,11 +119,34 @@ export type MutationLexiconCreateArgs = {
   lexicon: LexiconCreate;
 };
 
+
+export type MutationLexiconDeleteEntryArgs = {
+  key: Scalars['String']['input'];
+  lexicon: Scalars['String']['input'];
+};
+
+
+export type MutationLexiconUpdateArgs = {
+  updateData: LexiconUpdate;
+};
+
+
+export type MutationLexiconUpdateEntryArgs = {
+  lexiconEntry: LexiconUpdateEntry;
+};
+
 export type Query = {
   __typename?: 'Query';
   lexFindAll: Array<Lexicon>;
+  /** Fetch all entries for a given lexicon */
+  lexiconAllEntries: Array<LexiconEntry>;
   lexiconByKey: LexiconEntry;
   lexiconSearch: Array<LexiconEntry>;
+};
+
+
+export type QueryLexiconAllEntriesArgs = {
+  lexicon: Scalars['String']['input'];
 };
 
 
@@ -132,6 +182,13 @@ export type LexiconClearEntriesMutationVariables = Exact<{
 
 export type LexiconClearEntriesMutation = { __typename?: 'Mutation', lexiconClearEntries: boolean };
 
+export type LexiconUpdateEntryMutationVariables = Exact<{
+  lexiconEntry: LexiconUpdateEntry;
+}>;
+
+
+export type LexiconUpdateEntryMutation = { __typename?: 'Mutation', lexiconUpdateEntry: { __typename?: 'LexiconEntry', key: string, primary: string, lexicon: string, video: string, fields: any } };
+
 
 export const LexiconCreateDocument = gql`
     mutation lexiconCreate($lexicon: LexiconCreate!) {
@@ -158,6 +215,17 @@ export const LexiconClearEntriesDocument = gql`
   lexiconClearEntries(lexicon: $lexicon)
 }
     `;
+export const LexiconUpdateEntryDocument = gql`
+    mutation lexiconUpdateEntry($lexiconEntry: LexiconUpdateEntry!) {
+  lexiconUpdateEntry(lexiconEntry: $lexiconEntry) {
+    key
+    primary
+    lexicon
+    video
+    fields
+  }
+}
+    `;
 
 export type SdkFunctionWrapper = <T>(action: (requestHeaders?:Record<string, string>) => Promise<T>, operationName: string, operationType?: string) => Promise<T>;
 
@@ -174,6 +242,9 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     },
     lexiconClearEntries(variables: LexiconClearEntriesMutationVariables, requestHeaders?: GraphQLClientRequestHeaders): Promise<LexiconClearEntriesMutation> {
       return withWrapper((wrappedRequestHeaders) => client.request<LexiconClearEntriesMutation>(LexiconClearEntriesDocument, variables, {...requestHeaders, ...wrappedRequestHeaders}), 'lexiconClearEntries', 'mutation');
+    },
+    lexiconUpdateEntry(variables: LexiconUpdateEntryMutationVariables, requestHeaders?: GraphQLClientRequestHeaders): Promise<LexiconUpdateEntryMutation> {
+      return withWrapper((wrappedRequestHeaders) => client.request<LexiconUpdateEntryMutation>(LexiconUpdateEntryDocument, variables, {...requestHeaders, ...wrappedRequestHeaders}), 'lexiconUpdateEntry', 'mutation');
     }
   };
 }
