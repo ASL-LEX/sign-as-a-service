@@ -19,3 +19,13 @@ mutation lexiconAddEntry($entry: LexiconAddEntry!) {
 mutation lexiconClearEntries($lexicon: String!) {
   lexiconClearEntries(lexicon: $lexicon)
 }
+
+mutation lexiconUpdateEntry($lexiconEntry: LexiconUpdateEntry!) {
+  lexiconUpdateEntry(lexiconEntry: $lexiconEntry) {
+    key,
+    primary,
+    lexicon,
+    video,
+    fields
+  }
+}
